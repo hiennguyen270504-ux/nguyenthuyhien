@@ -1,0 +1,19 @@
+header, footer {
+    color: #213643;
+    background-color: #FFD700;
+}
+
+nav {
+    color: white;
+    background-color: #4169E1;
+}
+
+h1, h2, h3 {
+    color: #00008B;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    color: #333333;
+    font-family: Georgia, serif;
+}

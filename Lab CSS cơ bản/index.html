@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Cơ Bản | Portfolio cá nhân</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #263445;
+            background-color: #f4f7fa;
+        }
+
+        header {
+            background-color: #213643;
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background-color: #728b96;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffe0a3;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #213643;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #dce5e9;
+            padding-bottom: 8px;
+        }
+
+        .profile {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #728b96;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        .exercise-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .exercise-card {
+            background-color: #f4f7fa;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid #728b96;
+        }
+
+        .exercise-card h3 {
+            margin-bottom: 8px;
+            color: #213643;
+        }
+
+        .exercise-card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #176b87;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .exercise-card a:hover {
+            text-decoration: underline;
+        }
+
+        .github-link {
+            color: #176b87;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #213643;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .exercise-list {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CSS CƠ BẢN – LAB 04</h1>
+        <p>Hành trình tìm hiểu và thực hành thiết kế giao diện website</p>
+    </header>
+
+    <nav>
+        <a href="#about">Giới thiệu</a>
+        <a href="#exercises">Bài thực hành</a>
+        <a href="#knowledge">Kiến thức</a>
+        <a href="#reflection">Tổng kết</a>
+    </nav>
+
+    <main>
+
+        <section class="profile" id="about">
+            <img src="images/central-park.jpg" alt="Ảnh đại diện"
+     style="width:100px;height:100px;border-radius:50%;object-fit:cover;">
+
+            <h2>Thông tin sinh viên</h2>
+            <p><strong>Họ và tên:</strong> Nguyễn Thúy Hiền</p>
+            <p><strong>MSSV:</strong> 87241020371</p>
+            <p><strong>Lớp học phần:</strong> 26C3INF50902701</p>
+            <p>
+                <strong>GitHub:</strong>
+                <a class="github-link"
+                   href="https://github.com/hiennguyen270504-ux/nguyenthuyhien"
+                   target="_blank">
+                    Xem GitHub cá nhân
+                </a>
+            </p>
+        </section>
+
+        <section>
+            <h2>Giới thiệu về Lab 04</h2>
+            <p>
+                Lab 04 – Introduction to CSS giúp em tìm hiểu cách sử dụng
+                CSS để định dạng và trình bày nội dung trên trang web.
+                Thông qua các bài thực hành, em được làm quen với nhiều
+                cách viết CSS, bộ chọn, nguyên tắc cascade, Box Model,
+                định dạng nền, font chữ và đoạn văn.
+            </p>
+            <p>
+                CSS đóng vai trò quan trọng trong việc xây dựng giao diện,
+                giúp website có bố cục rõ ràng, màu sắc hài hòa và mang lại
+                trải nghiệm thuận tiện hơn cho người dùng.
+            </p>
+        </section>
+
+        <section id="exercises">
+            <h2>Các bài thực hành</h2>
+
+            <div class="exercise-list">
+
+                <div class="exercise-card">
+                    <h3>Exercise 4.1 – 4.3</h3>
+                    <p>Inline CSS, Embedded CSS và External CSS.</p>
+                    <a href="Lab04/lab04-exercise01.html">
+                        Xem bài thực hành
+                    </a>
+                    <br>
+                    <a href="Lab04/lab04-exercise03.html">
+                        Xem External CSS
+                    </a>
+                </div>
+
+                <div class="exercise-card">
+                    <h3>Exercise 4.4 – 4.7</h3>
+                    <p>Element, Class, ID, Attribute, Pseudo và Contextual Selectors.</p>
+                    <a href="Lab04/lab04-exercise04.html">
+                        Xem Exercise 4.4
+                    </a>
+                    <br>
+                    <a href="Lab04/lab04-exercise05.html">
+                        Xem Exercise 4.5
+                    </a>
+                    <br>
+                    <a href="Lab04/lab04-exercise06.html">
+                        Xem Exercise 4.6
+                    </a>
+                    <br>
+                    <a href="Lab04/lab04-exercise07.html">
+                        Xem Exercise 4.7
+                    </a>
+                </div>
+
+                <div class="exercise-card">
+                    <h3>Exercise 4.8 – 4.10</h3>
+                    <p>CSS Cascade, Box Model và Background Style.</p>
+                    <a href="Lab04/lab04-exercise08.html">
+                        Xem Exercise 4.8
+                    </a>
+                    <br>
+                    <a href="Lab04/lab04-exercise09.html">
+                        Xem Exercise 4.9
+                    </a>
+                    <br>
+                    <a href="Lab04/lab04-exercise10.html">
+                        Xem Exercise 4.10
+                    </a>
+                </div>
+
+                <div class="exercise-card">
+                    <h3>Exercise 4.11 – 4.13</h3>
+                    <p>Font Sizes, CSS Fonts và CSS Paragraphs.</p>
+                    <a href="Lab04/lab04-exercise11.html">
+                        Xem Exercise 4.11
+                    </a>
+                    <br>
+                    <a href="Lab04/lab04-exercise12.html">
+                        Xem Exercise 4.12
+                    </a>
+                    <br>
+                    <a href="Lab04/lab04-exercise13.html">
+                        Xem Exercise 4.13
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="knowledge">
+            <h2>Kiến thức và kỹ năng đã học</h2>
+            <ul>
+                <li>Phân biệt và sử dụng Inline, Embedded và External CSS.</li>
+                <li>Vận dụng các bộ chọn CSS để định dạng phần tử HTML.</li>
+                <li>Hiểu nguyên tắc Cascade và Specificity.</li>
+                <li>Sử dụng Box Model với margin, border và padding.</li>
+                <li>Định dạng màu nền, hình nền và background-position.</li>
+                <li>Điều chỉnh font chữ, kích thước chữ và cách trình bày đoạn văn.</li>
+            </ul>
+        </section>
+
+        <section id="reflection">
+            <h2>Tự đánh giá sau khi hoàn thành</h2>
+            <p>
+                Sau khi hoàn thành Lab 04, em hiểu rõ hơn cách sử dụng CSS
+                để định dạng các thành phần trên website. Em đã biết cách
+                áp dụng các bộ chọn, kiểm soát thứ tự ưu tiên của CSS và
+                điều chỉnh khoảng cách, màu sắc, font chữ cũng như bố cục
+                của nội dung. Trong quá trình thực hành, em nhận thấy việc
+                hiểu Box Model và Cascade khá quan trọng vì chúng ảnh hưởng
+                trực tiếp đến cách hiển thị của trang web. Những kiến thức
+                này có thể được vận dụng khi thiết kế trang chủ, danh sách
+                sản phẩm, thẻ sản phẩm, menu điều hướng và khu vực đánh giá
+                trên website thương mại điện tử. Em cần tiếp tục luyện tập
+                để viết CSS tốt hơn và xây dựng giao diện linh hoạt trên
+                nhiều kích thước màn hình.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CSS Cơ Bản – Lab 04 | [Họ và tên của bạn]</p>
+    </footer>
+
+</body>
+</html>
