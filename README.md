@@ -1,2 +1,0 @@
-# nguyenthuyhien
-Personal my profile
