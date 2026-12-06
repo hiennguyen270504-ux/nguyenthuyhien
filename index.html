@@ -62,6 +62,22 @@
         }
     </style>
 </head>
+    
+<style>
+    /* Không để hiệu ứng Canvas che các nút liên kết */
+    canvas {
+        pointer-events: none !important;
+    }
+
+    /* Đảm bảo các liên kết bài tập có thể nhấn */
+    #bai-tap a {
+        position: relative;
+        z-index: 20;
+        pointer-events: auto;
+        cursor: pointer;
+    }
+</style>
+
 <body class="text-slate-200 antialiased selection:bg-blue-500 selection:text-white">
 
     <!-- Interactive Canvas Layer -->
