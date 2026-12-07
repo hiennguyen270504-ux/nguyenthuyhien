@@ -1,0 +1,12 @@
+var stringOne = new String("Test");
+var stringTwo = "Test";
+var stringThree = "Test";
+var stringFour = new String("Test");
+document.write("<p>typeof stringOne=" + typeof stringOne + "</p>");
+document.write("<p>typeof stringThree=" + typeof stringThree + "</p>");
+document.write("<p>stringOne == stringTwo: " + (stringOne == stringTwo) + "</p>");
+document.write("<p>stringOne === stringTwo: " + (stringOne === stringTwo) + "</p>");
+document.write("<p>stringOne == stringFour: " + (stringOne == stringFour) + "</p>");
+var today = new Date();
+document.write("<p>Today: " + today.toDateString() + "</p>");
+document.write("<p>ISO: " + today.toISOString() + "</p>");
