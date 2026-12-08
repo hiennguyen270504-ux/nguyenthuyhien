@@ -43,7 +43,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: auto;
+            pointer-events: none !important;
             z-index: 10;
         }
         .content-layer {
@@ -60,23 +60,15 @@
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
+        /* Đảm bảo các liên kết bài tập có thể nhấn */
+        #bai-tap a {
+            position: relative;
+            z-index: 20;
+            pointer-events: auto;
+            cursor: pointer;
+        }
     </style>
 </head>
-    
-<style>
-    /* Không để hiệu ứng Canvas che các nút liên kết */
-    canvas {
-        pointer-events: none !important;
-    }
-
-    /* Đảm bảo các liên kết bài tập có thể nhấn */
-    #bai-tap a {
-        position: relative;
-        z-index: 20;
-        pointer-events: auto;
-        cursor: pointer;
-    }
-</style>
 
 <body class="text-slate-200 antialiased selection:bg-blue-500 selection:text-white">
 
@@ -110,6 +102,7 @@
                     <a href="#experience" class="hover:text-blue-400 transition-colors interactive">Kinh Nghiệm</a>
                     <a href="#skills" class="hover:text-blue-400 transition-colors interactive">Kỹ Năng</a>
                     <a href="#projects" class="hover:text-blue-400 transition-colors interactive">Dự Án</a>
+                    <a href="#bai-tap" class="hover:text-blue-400 transition-colors interactive">Bài Tập</a>
                     <a href="#contact" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-all shadow-lg shadow-blue-500/20 interactive">Liên Hệ</a>
                 </div>
             </div>
@@ -150,7 +143,7 @@
                     <p class="text-lg text-slate-400 leading-relaxed font-light">
                         Sở hữu mức điểm <span class="text-white font-medium">GPA tích lũy xuất sắc 3.6/4.0</span>, tôi kết hợp tư duy logic từ môi trường học thuật chất lượng cao tại UEH với năng lực thực chiến điều phối truyền thông, đàm phán đối ngoại linh hoạt. Tôi đam mê giải quyết các bài toán thị trường và tối ưu hóa tăng trưởng kinh doanh thông qua dữ liệu.
                     </p>
-                    
+
                     <div class="border-t border-slate-800 pt-8">
                         <h3 class="text-lg font-semibold text-white mb-6">Học Vấn Tại UEH</h3>
                         <div class="space-y-4">
@@ -180,7 +173,7 @@
                     <p class="text-3xl font-serif font-bold text-white">Kinh Nghiệm Thực Chiến</p>
                 </div>
                 <div class="lg:col-span-8 space-y-12 relative border-l border-slate-800 pl-6 md:pl-8 ml-2">
-                    
+
                     <!-- Exp 1 -->
                     <div class="relative">
                         <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-[35px] md:-left-[43px] top-1.5 border-4 border-slate-900 shadow-sm shadow-blue-500/50"></div>
@@ -227,7 +220,7 @@
                     <p class="text-3xl font-serif font-bold text-white">Năng Lực & Công Cụ</p>
                 </div>
                 <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
+
                     <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
                         <h3 class="text-white font-semibold mb-4 text-base flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-blue-500"></span> Chuyên Môn Kinh Doanh
@@ -360,103 +353,128 @@
             </div>
         </section>
 
+        <!-- Assignments Section -->
+        <section id="bai-tap" class="max-w-6xl mx-auto px-6 py-16 text-white">
+            <div class="text-center mb-10">
+                <p class="text-blue-400 font-semibold uppercase tracking-widest mb-3">
+                    My Learning Journey
+                </p>
 
-<section id="bai-tap" class="max-w-6xl mx-auto px-6 py-16 text-white">
-    <div class="text-center mb-10">
-        <p class="text-blue-400 font-semibold uppercase tracking-widest mb-3">
-            My Learning Journey
-        </p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    CÁC BÀI TẬP ĐÃ THỰC HIỆN
+                </h2>
 
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-            CÁC BÀI TẬP ĐÃ THỰC HIỆN
-        </h2>
-
-        <p class="text-gray-400 max-w-2xl mx-auto">
-            Tổng hợp các bài tập thực hành trong quá trình học tập
-            và phát triển kỹ năng lập trình.
-        </p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6">
-
-        <!-- CSS -->
-        <div class="bg-slate-800/70 border border-slate-700
-                    rounded-2xl p-7 hover:border-blue-500
-                    transition duration-300">
-            <div class="text-blue-400 text-3xl mb-4">
-                &lt;/&gt;
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Tổng hợp các bài tập thực hành trong quá trình học tập
+                    và phát triển kỹ năng lập trình.
+                </p>
             </div>
 
-            <h3 class="text-xl font-bold mb-3">
-                01. Lab CSS cơ bản
-            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
 
-            <p class="text-gray-400 mb-6 leading-relaxed">
-                Tổng hợp các bài tập thực hành HTML và CSS,
-                giúp xây dựng và định dạng giao diện website.
-            </p>
+                <!-- CSS -->
+                <div class="bg-slate-800/70 border border-slate-700
+                            rounded-2xl p-7 hover:border-blue-500
+                            transition duration-300">
+                    <div class="text-blue-400 text-3xl mb-4">
+                        &lt;/&gt;
+                    </div>
 
-            <a href="https://hiennguyen270504-ux.github.io/nguyenthuyhien/Lab%20CSS%20c%C6%A1%20b%E1%BA%A3n/index.html"
-               class="inline-block bg-blue-600 hover:bg-blue-700
-                      text-white px-6 py-3 rounded-lg font-semibold
-                      transition">
-                Xem bài tập CSS →
-            </a>
-        </div>
+                    <h3 class="text-xl font-bold mb-3">
+                        1. Lab CSS cơ bản
+                    </h3>
 
-        <!-- JavaScript -->
-        <div class="bg-slate-800/70 border border-slate-700
-                    rounded-2xl p-7 hover:border-blue-500
-                    transition duration-300">
-            <div class="text-blue-400 text-3xl mb-4">
-                JS
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Tổng hợp các bài tập thực hành HTML và CSS,
+                        giúp xây dựng và định dạng giao diện website.
+                    </p>
+
+                    <a href="./Lab%20CSS%20c%C6%A1%20b%E1%BA%A3n/index.html"
+                       class="inline-block bg-blue-600 hover:bg-blue-700
+                              text-white px-6 py-3 rounded-lg font-semibold
+                              transition">
+                        Xem bài tập CSS →
+                    </a>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="bg-slate-800/70 border border-slate-700
+                            rounded-2xl p-7 hover:border-blue-500
+                            transition duration-300">
+                    <div class="text-blue-400 text-3xl mb-4">
+                        JS
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3">
+                        02. JavaScript
+                    </h3>
+
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Tổng hợp các bài tập thực hành JavaScript
+                        và làm quen với lập trình tương tác.
+                    </p>
+
+                    <a href="./JS/Bai1.html"
+                       class="inline-block bg-blue-600 hover:bg-blue-700
+                              text-white px-6 py-3 rounded-lg font-semibold
+                              transition">
+                        Xem bài tập JavaScript →
+                    </a>
+                </div>
+
+                <!-- JAVASCRIPT LABS -->
+                <div class="bg-slate-800/70 border border-slate-700
+                            rounded-2xl p-7 hover:border-blue-500
+                            transition duration-300">
+                    <div class="text-blue-400 text-3xl mb-4">
+                        JS
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3">
+                        03. JavaScript Labs
+                    </h3>
+
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Tổng hợp các bài tập thực hành JavaScript:
+                        Lab 08, Lab 09 và Lab 10.
+                    </p>
+
+                    <a href="./JavaScript-Labs/"
+                       class="inline-block bg-blue-600 hover:bg-blue-700
+                              text-white px-6 py-3 rounded-lg font-semibold
+                              transition">
+                        Xem JavaScript Labs →
+                    </a>
+                </div>
+
+                <!-- ADV FRONTEND -->
+                <div class="bg-slate-800/70 border border-slate-700
+                            rounded-2xl p-7 hover:border-blue-500
+                            transition duration-300">
+                    <div class="text-blue-400 text-3xl mb-4">
+                        &lt;/&gt;
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3">
+                        04. ADV FrontEnd
+                    </h3>
+
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Tổng hợp các bài tập thực hành Front-End nâng cao
+                        và xây dựng giao diện tương tác.
+                    </p>
+
+                    <a href="./ADV_FrontEnd/Bai1.html"
+                       class="inline-block bg-blue-600 hover:bg-blue-700
+                              text-white px-6 py-3 rounded-lg font-semibold
+                              transition">
+                        Xem bài tập ADV FrontEnd →
+                    </a>
+                </div>
+
             </div>
+        </section>
 
-            <h3 class="text-xl font-bold mb-3">
-                02. JavaScript
-            </h3>
-
-            <p class="text-gray-400 mb-6 leading-relaxed">
-                Tổng hợp các bài tập thực hành JavaScript
-                và làm quen với lập trình tương tác.
-            </p>
-
-            <a href="https://hiennguyen270504-ux.github.io/nguyenthuyhien/JS/Bai1.html"
-               class="inline-block bg-blue-600 hover:bg-blue-700
-                      text-white px-6 py-3 rounded-lg font-semibold
-                      transition">
-                Xem bài tập JavaScript →
-            </a>
-        </div>
-
-<!-- JAVASCRIPT LABS -->
-<div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-8
-            hover:border-blue-400 transition duration-300">
-
-    <div class="text-4xl text-blue-400 mb-6">JS</div>
-
-    <h3 class="text-2xl font-bold text-white mb-4">
-        03. JavaScript Labs
-    </h3>
-
-    <p class="text-gray-400 text-lg mb-8">
-        Tổng hợp các bài tập thực hành JavaScript:
-        Lab 08, Lab 09 và Lab 10.
-    </p>
-
-    <a href="./JavaScript-Labs/"
-       class="inline-block bg-blue-600 hover:bg-blue-700
-              text-white font-bold px-6 py-4 rounded-lg
-              transition duration-300">
-        Xem JavaScript Labs →
-    </a>
-
-</div>
-
-    </div>
-</section>
-
-        
         <!-- Footer -->
         <footer class="py-8 bg-slate-950 border-t border-slate-900/60 text-center text-xs text-slate-600">
             <div class="max-w-6xl mx-auto px-6">
@@ -481,7 +499,8 @@
 
         // Config State
         let showBubbles = true;
-        let audioCtx = null;
+        let bubbles = [];
+        let particles = [];
 
         // Color Palettes for pastel bubbles
         const colors = [
@@ -498,39 +517,32 @@
         class Bubble {
             constructor(x, y, isExplosionParticle = false, pColor = '', pShape = '') {
                 this.isParticle = isExplosionParticle;
-                this.x = x || Math.random() * width;
-                this.y = y || (isExplosionParticle ? y : -50);
-                this.radius = isExplosionParticle ? Math.random() * 4 + 2 : Math.random() * 25 + 15;
+                this.x = x !== undefined ? x : Math.random() * width;
+                this.y = y !== undefined ? y : -50;
+                this.radius = isExplosionParticle ? Math.random() * 4 + 2 : Math.random() * 22 + 14;
                 this.shape = pShape || shapes[Math.floor(Math.random() * shapes.length)];
-                
-                // Color configuration
+
                 if (isExplosionParticle) {
                     this.colorRaw = pColor;
                     this.opacity = 1;
-                } else {
-                    this.colorRaw = colors[Math.floor(Math.random() * colors.length)];
-                    this.opacity = Math.random() * 0.2 + 0.5; // 0.5 to 0.7
-                }
-
-                // Physics mechanics
-                if (isExplosionParticle) {
                     const angle = Math.random() * Math.PI * 2;
                     const speed = Math.random() * 4 + 2;
                     this.vx = Math.cos(angle) * speed;
                     this.vy = Math.sin(angle) * speed;
                 } else {
+                    this.colorRaw = colors[Math.floor(Math.random() * colors.length)];
+                    this.opacity = Math.random() * 0.2 + 0.45;
                     this.vx = Math.random() * 0.6 - 0.3;
-                    this.vy = Math.random() * 1.5 + 0.8; // Fall down speed
+                    this.vy = Math.random() * 1.4 + 0.7;
                 }
             }
 
             draw() {
                 ctx.save();
                 ctx.beginPath();
-                ctx.globalAlpha = this.opacity;
+                ctx.globalAlpha = Math.max(0, this.opacity);
                 ctx.fillStyle = this.isParticle ? this.colorRaw : `${this.colorRaw}${this.opacity})`;
-                
-                // Adding a premium glow effect to normal bubbles
+
                 if (!this.isParticle) {
                     ctx.shadowBlur = 10;
                     ctx.shadowColor = `${this.colorRaw}0.4)`;
@@ -538,34 +550,29 @@
 
                 if (this.shape === 'circle') {
                     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                } 
-                else if (this.shape === 'rounded-rect') {
+                } else if (this.shape === 'rounded-rect') {
                     const r = this.radius;
                     ctx.roundRect(this.x - r, this.y - r, r * 2, r * 2, r * 0.4);
-                } 
-                else if (this.shape === 'heart') {
+                } else if (this.shape === 'heart') {
                     const r = this.radius * 1.2;
                     ctx.moveTo(this.x, this.y + r / 4);
                     ctx.bezierCurveTo(this.x + r / 2, this.y - r / 2, this.x + r, this.y, this.x, this.y + r);
                     ctx.bezierCurveTo(this.x - r, this.y, this.x - r / 2, this.y - r / 2, this.x, this.y + r / 4);
-                } 
-                else if (this.shape === 'star') {
-                    let spikes = 5;
-                    let outerRadius = this.radius;
-                    let innerRadius = this.radius / 2;
-                    let rot = Math.PI / 2 * 3;
-                    let cx = this.x;
-                    let cy = this.y;
-                    let step = Math.PI / spikes;
+                } else if (this.shape === 'star') {
+                    const spikes = 5;
+                    const outerRadius = this.radius;
+                    const innerRadius = this.radius / 2;
+                    let rot = (Math.PI / 2) * 3;
+                    const step = Math.PI / spikes;
 
-                    ctx.moveTo(cx, cy - outerRadius);
+                    ctx.moveTo(this.x, this.y - outerRadius);
                     for (let i = 0; i < spikes; i++) {
-                        ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+                        ctx.lineTo(this.x + Math.cos(rot) * outerRadius, this.y + Math.sin(rot) * outerRadius);
                         rot += step;
-                        ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
+                        ctx.lineTo(this.x + Math.cos(rot) * innerRadius, this.y + Math.sin(rot) * innerRadius);
                         rot += step;
                     }
-                    ctx.lineTo(cx, cy - outerRadius);
+                    ctx.lineTo(this.x, this.y - outerRadius);
                 }
 
                 ctx.fill();
@@ -577,138 +584,73 @@
                 this.y += this.vy;
 
                 if (this.isParticle) {
-                    this.opacity -= 0.025; // fade out fast
-                } else {
-                    // gentle floating drift
-                    if (this.x < -50 || this.x > width + 50) this.vx *= -1;
+                    this.opacity -= 0.025;
+                    this.radius *= 0.96;
+                } else if (this.y > height + 60) {
+                    this.y = -40;
+                    this.x = Math.random() * width;
                 }
             }
         }
 
-        let elements = [];
-
-        // Pop Synthesizer sound generator via Web Audio API
-        function playPopSound() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = 'sine';
-            // Quick sweep frequency to synthesize a crisp organic pop sound
-            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.08);
-
-            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.08);
+        for (let i = 0; i < 18; i++) {
+            bubbles.push(new Bubble(Math.random() * width, Math.random() * height));
         }
 
-        // Click interaction handler
-        window.addEventListener('click', (e) => {
-            if (!showBubbles) return;
-            
-            // Avoid bursting when clicking buttons or interactive forms
-            if (e.target.closest('.interactive') || e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
-                return;
-            }
-
-            const clickX = e.clientX;
-            const clickY = e.clientY;
-
-            for (let i = elements.length - 1; i >= 0; i--) {
-                const b = elements[i];
-                if (!b.isParticle) {
-                    const dist = Math.hypot(b.x - clickX, b.y - clickY);
-                    if (dist < b.radius + 15) { // Add padding for easier hitting on mobile
-                        // Play synthesized pop
-                        playPopSound();
-
-                        // Generate explosion shard particles
-                        const resolvedColor = b.colorRaw.includes('rgba') ? `${b.colorRaw}1)` : b.colorRaw;
-                        for (let p = 0; p < 8; p++) {
-                            elements.push(new Bubble(b.x, b.y, true, resolvedColor, b.shape));
-                        }
-                        
-                        // Remove original bubble
-                        elements.splice(i, 1);
-                        break; 
-                    }
-                }
-            }
-        });
-
-        // Animation System Engine Loop
-        function loop() {
+        function animate() {
             ctx.clearRect(0, 0, width, height);
 
-            if (showBubbles && Math.random() < 0.03 && elements.filter(e => !e.isParticle).length < 45) {
-                elements.push(new Bubble());
+            if (showBubbles) {
+                bubbles.forEach(bubble => {
+                    bubble.update();
+                    bubble.draw();
+                });
             }
 
-            for (let i = elements.length - 1; i >= 0; i--) {
-                const el = elements[i];
-                el.update();
-                el.draw();
+            particles = particles.filter(p => p.opacity > 0.02);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
 
-                // Clean up conditions
-                if (el.isParticle && el.opacity <= 0) {
-                    elements.splice(i, 1);
-                } else if (!el.isParticle && el.y > height + 50) {
-                    elements.splice(i, 1);
-                }
-            }
-
-            requestAnimationFrame(loop);
+            requestAnimationFrame(animate);
         }
-        loop();
+        animate();
 
-        // Control Panel Management Logic
-        const btnMusic = document.getElementById('btnMusic');
-        const bgMusic = document.getElementById('bgMusic');
-        const musicIcon = document.getElementById('musicIcon');
-        const musicText = document.getElementById('musicText');
-
-        btnMusic.addEventListener('click', () => {
-            if (bgMusic.paused) {
-                bgMusic.play().then(() => {
-                    musicIcon.textContent = '🔊';
-                    musicText.textContent = 'Nhạc Nền: Bật';
-                }).catch(err => console.log("Audio autoplay restricted by browser policy"));
-            } else {
-                bgMusic.pause();
-                musicIcon.textContent = '🔇';
-                musicText.textContent = 'Nhạc Nền: Tắt';
-            }
-        });
-
+        // Toggle Bubbles Button
         const btnToggleBubbles = document.getElementById('btnToggleBubbles');
         const bubbleIcon = document.getElementById('bubbleIcon');
         const bubbleText = document.getElementById('bubbleText');
 
         btnToggleBubbles.addEventListener('click', () => {
             showBubbles = !showBubbles;
-            if (showBubbles) {
-                bubbleIcon.textContent = '🎈';
-                bubbleText.textContent = 'Hiệu ứng: Bật';
+            bubbleIcon.textContent = showBubbles ? '🎈' : '🚫';
+            bubbleText.textContent = showBubbles ? 'Hiệu ứng: Bật' : 'Hiệu ứng: Tắt';
+        });
+
+        // Toggle Background Music Button
+        const btnMusic = document.getElementById('btnMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicText = document.getElementById('musicText');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        btnMusic.addEventListener('click', () => {
+            if (!isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicIcon.textContent = '🔊';
+                    musicText.textContent = 'Nhạc Nền: Bật';
+                }).catch(() => {
+                    alert('Trình duyệt đang chặn phát âm thanh tự động, vui lòng thử nhấn lại.');
+                });
             } else {
-                bubbleIcon.textContent = '💨';
-                bubbleText.textContent = 'Hiệu ứng: Tắt';
-                elements = []; // Clear canvas immediately
+                bgMusic.pause();
+                isPlaying = false;
+                musicIcon.textContent = '🔇';
+                musicText.textContent = 'Nhạc Nền: Tắt';
             }
         });
     </script>
-
-
 </body>
 </html>
