@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad-FE-2 - Các bài tập</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #333;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .exercise-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .exercise-card {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+        }
+
+        .exercise-number {
+            width: 55px;
+            height: 55px;
+            line-height: 55px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 0 auto 18px;
+        }
+
+        .exercise-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #222;
+        }
+
+        .exercise-card p {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .exercise-card a {
+            display: inline-block;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 11px 25px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .exercise-card a:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .back-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .exercise-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>AD-FE-2</h1>
+            <p>Danh sách các bài tập đã thực hiện</p>
+        </div>
+
+        <div class="exercise-list">
+
+            <!-- Bài tập 1 -->
+            <div class="exercise-card">
+                <div class="exercise-number">01</div>
+                <h2>Bài tập 1</h2>
+                <p>Bài thực hành HTML - Bai1</p>
+                <a href="Bai1.html" target="_blank">Xem bài tập</a>
+            </div>
+
+            <!-- Bài tập Bootstrap -->
+            <div class="exercise-card">
+                <div class="exercise-number">02</div>
+                <h2>Bootstrap 1</h2>
+                <p>Bài thực hành thiết kế giao diện bằng Bootstrap</p>
+                <a href="Boostrap1.html" target="_blank">Xem bài tập</a>
+            </div>
+
+            <!-- Bài tập Flexbox -->
+            <div class="exercise-card">
+                <div class="exercise-number">03</div>
+                <h2>Flexbox 1</h2>
+                <p>Bài thực hành bố cục giao diện bằng CSS Flexbox</p>
+                <a href="Flexbox1.html" target="_blank">Xem bài tập</a>
+            </div>
+
+        </div>
+
+        <div class="back-link">
+            <a href="../index.html">← Quay lại trang chủ</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
