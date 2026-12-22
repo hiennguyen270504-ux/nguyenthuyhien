@@ -1,0 +1,60 @@
+
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="order-success-page">
+    <div class="order-success-card">
+
+        <div class="success-check">
+            <span>✓</span>
+        </div>
+
+        <span class="section-label">MOVIESTORE ORDER CONFIRMATION</span>
+
+        <h1>Đặt hàng <span>thành công!</span></h1>
+
+        <p class="success-thankyou">
+            Cảm ơn bạn đã tin tưởng và lựa chọn MovieStore.
+        </p>
+
+        <div class="success-divider"></div>
+
+        <div class="success-message">
+            <h2>Đơn hàng của bạn đã được ghi nhận</h2>
+            <p>
+                Thông tin đặt hàng đã được gửi đến hệ thống.
+                MovieStore sẽ xử lý đơn hàng và liên hệ với bạn
+                thông qua thông tin đã cung cấp.
+            </p>
+        </div>
+
+        <div class="success-info">
+            <div class="success-info-item">
+                <span>✓</span>
+                <p>Đơn hàng đã được lưu vào hệ thống.</p>
+            </div>
+
+            <div class="success-info-item">
+                <span>✓</span>
+                <p>Thông tin giao hàng đã được ghi nhận.</p>
+            </div>
+
+            <div class="success-info-item">
+                <span>✓</span>
+                <p>Email thông báo đơn hàng đã được gửi.</p>
+            </div>
+        </div>
+
+        <a asp-controller="Movies"
+           asp-action="Index"
+           class="success-home-btn">
+            Tiếp tục khám phá phim <span>→</span>
+        </a>
+
+        <div class="success-footer">
+            MOVIESTORE – ONLINE MOVIE SHOP
+        </div>
+
+    </div>
+</div>

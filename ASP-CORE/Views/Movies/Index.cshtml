@@ -1,0 +1,279 @@
+
+@model IEnumerable<MSSV_HoVaTen.Models.Movie>
+
+@{
+    ViewData["Title"] = "Kho phim";
+
+    var movies = Model?.ToList() ?? new List<MSSV_HoVaTen.Models.Movie>();
+
+    var genres = movies
+        .Select(m => m.GenreObj?.Name ?? "Chưa phân loại")
+        .Distinct()
+        .OrderBy(g => g)
+        .ToList();
+
+    var heroMovies = movies
+        .OrderByDescending(m => m.Rated)
+        .Take(6)
+        .ToList();
+}
+
+<div class="movie-page">
+
+    <section class="movie-hero">
+        <div class="movie-hero-content">
+            <span class="section-label">WELCOME TO MOVIESTORE</span>
+            <h1>Thế giới điện ảnh <span>trong tầm tay</span></h1>
+            <p>Khám phá những bộ phim hấp dẫn, cập nhật xu hướng và tìm kiếm tác phẩm yêu thích của bạn.</p>
+        </div>
+
+        <div class="hero-movie-slider">
+            @if (heroMovies.Any())
+            {
+                <button type="button" class="hero-slider-btn hero-prev" aria-label="Phim trước">‹</button>
+
+                <div class="hero-movie-track" id="heroMovieTrack">
+                    @foreach (var movie in heroMovies)
+                    {
+                        <a asp-action="Details" asp-route-id="@movie.ID" class="hero-movie-item">
+                            <img src="@(string.IsNullOrWhiteSpace(movie.PicturePath) ? "/images/noimage.jpg" : movie.PicturePath)"
+                                 alt="@movie.Title"
+                                 onerror="this.onerror=null;this.src='/images/noimage.jpg';" />
+                            <div class="hero-movie-caption">
+                                <strong>@movie.Title</strong>
+                                <span>★ @movie.Rated / 5</span>
+                            </div>
+                        </a>
+                    }
+                </div>
+
+                <button type="button" class="hero-slider-btn hero-next" aria-label="Phim tiếp theo">›</button>
+            }
+            else
+            {
+                <div class="hero-movie-empty">
+                    <span>🎬</span>
+                    <p>Khám phá thế giới điện ảnh</p>
+                </div>
+            }
+        </div>
+    </section>
+
+    <div class="movie-section-heading">
+        <div>
+            <span class="section-label">EXPLORE MOVIES</span>
+            <h2>Khám phá kho phim</h2>
+        </div>
+        <span class="movie-count" id="movieCount">@movies.Count bộ phim</span>
+    </div>
+
+    <div class="movie-layout">
+
+        <aside class="movie-sidebar movie-filter-sidebar">
+            <div class="sidebar-heading">
+                <span>☷</span>
+                <h3>Bộ lọc phim</h3>
+            </div>
+
+            <div class="filter-group">
+                <label for="movieSearch">Tìm kiếm phim</label>
+                <input type="text" id="movieSearch"
+                       class="movie-search-input"
+                       placeholder="Nhập tên phim..." />
+            </div>
+
+            <div class="filter-group">
+                <label for="genreFilter">Thể loại</label>
+                <select id="genreFilter" class="movie-filter-select">
+                    <option value="">Tất cả thể loại</option>
+                    @foreach (var genre in genres)
+                    {
+                        <option value="@genre.ToLower()">@genre</option>
+                    }
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="ratingFilter">Đánh giá</label>
+                <select id="ratingFilter" class="movie-filter-select">
+                    <option value="0">Tất cả đánh giá</option>
+                    <option value="4">Từ 4 sao trở lên</option>
+                    <option value="3">Từ 3 sao trở lên</option>
+                    <option value="2">Từ 2 sao trở lên</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn-reset-filter" id="resetFilter">
+                Đặt lại bộ lọc
+            </button>
+        </aside>
+
+        <main class="movie-main-list">
+
+            <div class="movie-toolbar">
+                <div>
+                    <h3>Tất cả phim</h3>
+                    <p>Chọn bộ phim bạn muốn khám phá</p>
+                </div>
+
+                <select id="movieSort" class="movie-filter-select movie-sort">
+                    <option value="newest">Mới nhất</option>
+                    <option value="rating">Đánh giá cao</option>
+                    <option value="priceAsc">Giá thấp đến cao</option>
+                    <option value="priceDesc">Giá cao đến thấp</option>
+                </select>
+            </div>
+
+            @if (movies.Any())
+            {
+                <div class="movie-grid" id="movieGrid">
+
+                    @foreach (var item in movies)
+                    {
+                        var genreName = item.GenreObj?.Name ?? "Chưa phân loại";
+
+                        <article class="movie-card"
+                                 data-title="@item.Title.ToLower()"
+                                 data-genre="@genreName.ToLower()"
+                                 data-rating="@item.Rated"
+                                 data-price="@item.Price"
+                                 data-date="@item.ReleaseDate.Ticks">
+
+                            <a asp-action="Details" asp-route-id="@item.ID"
+                               class="movie-poster-link">
+                                <div class="movie-poster">
+                                    <img src="@(string.IsNullOrWhiteSpace(item.PicturePath) ? "/images/noimage.jpg" : item.PicturePath)"
+                                         alt="@item.Title"
+                                         loading="lazy"
+                                         onerror="this.onerror=null;this.src='/images/noimage.jpg';" />
+
+                                    <span class="movie-rating">★ @item.Rated</span>
+                                    <span class="poster-overlay">Xem chi tiết</span>
+                                </div>
+                            </a>
+
+                            <div class="movie-info">
+                                <h3 title="@item.Title">@item.Title</h3>
+
+                                <p class="movie-genre">
+                                    @genreName <span>•</span> @item.ReleaseDate.ToString("yyyy")
+                                </p>
+
+                                <div class="movie-card-bottom">
+                                    <strong>@item.Price.ToString("N0") đ</strong>
+                                    <a asp-action="Details" asp-route-id="@item.ID" class="btn-detail">
+                                        Chi tiết
+                                    </a>
+                                </div>
+
+                                <a asp-action="AddToCart" asp-route-id="@item.ID" class="btn-buy">
+                                    + Thêm vào giỏ
+                                </a>
+                            </div>
+                        </article>
+                    }
+
+                </div>
+
+                <div class="movie-no-result" id="noMovieResult" style="display:none;">
+                    <h3>Không tìm thấy phim phù hợp</h3>
+                    <p>Thử thay đổi từ khóa hoặc bộ lọc của bạn.</p>
+                </div>
+            }
+            else
+            {
+                <div class="empty-movies">
+                    <h3>Hiện chưa có phim để hiển thị</h3>
+                    <p>MovieStore sẽ cập nhật danh sách phim trong thời gian tới.</p>
+                </div>
+            }
+
+        </main>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Cuộn poster phim ở banner
+    const track = document.getElementById("heroMovieTrack");
+    const prev = document.querySelector(".hero-prev");
+    const next = document.querySelector(".hero-next");
+
+    if (track && prev && next) {
+        const scrollAmount = () => track.clientWidth * 0.7;
+
+        prev.addEventListener("click", () => {
+            track.scrollBy({ left: -scrollAmount(), behavior: "smooth" });
+        });
+
+        next.addEventListener("click", () => {
+            track.scrollBy({ left: scrollAmount(), behavior: "smooth" });
+        });
+    }
+
+    // Tìm kiếm, lọc và sắp xếp phim
+    const search = document.getElementById("movieSearch");
+    const genre = document.getElementById("genreFilter");
+    const rating = document.getElementById("ratingFilter");
+    const sort = document.getElementById("movieSort");
+    const reset = document.getElementById("resetFilter");
+    const grid = document.getElementById("movieGrid");
+    const count = document.getElementById("movieCount");
+    const noResult = document.getElementById("noMovieResult");
+
+    if (!grid) return;
+
+    function filterMovies() {
+        let visible = 0;
+
+        grid.querySelectorAll(".movie-card").forEach(card => {
+            const match =
+                (card.dataset.title || "").includes(search.value.toLowerCase().trim()) &&
+                (!genre.value || card.dataset.genre === genre.value) &&
+                Number(card.dataset.rating || 0) >= Number(rating.value);
+
+            card.style.display = match ? "" : "none";
+            if (match) visible++;
+        });
+
+        count.textContent = visible + " bộ phim";
+        noResult.style.display = visible === 0 ? "block" : "none";
+    }
+
+    function sortMovies() {
+        const cards = Array.from(grid.querySelectorAll(".movie-card"));
+
+        cards.sort((a, b) => {
+            switch (sort.value) {
+                case "rating":
+                    return Number(b.dataset.rating) - Number(a.dataset.rating);
+                case "priceAsc":
+                    return Number(a.dataset.price) - Number(b.dataset.price);
+                case "priceDesc":
+                    return Number(b.dataset.price) - Number(a.dataset.price);
+                default:
+                    return Number(b.dataset.date) - Number(a.dataset.date);
+            }
+        });
+
+        cards.forEach(card => grid.appendChild(card));
+        filterMovies();
+    }
+
+    search.addEventListener("input", filterMovies);
+    genre.addEventListener("change", filterMovies);
+    rating.addEventListener("change", filterMovies);
+    sort.addEventListener("change", sortMovies);
+
+    reset.addEventListener("click", function () {
+        search.value = "";
+        genre.value = "";
+        rating.value = "0";
+        sort.value = "newest";
+        sortMovies();
+    });
+
+    sortMovies();
+});
+</script>

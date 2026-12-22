@@ -1,0 +1,78 @@
+
+@model MSSV_HoVaTen.Models.Movie
+
+@{
+    ViewData["Title"] = "Chi tiết phim";
+
+    var poster = string.IsNullOrEmpty(Model.PicturePath)
+        ? "/images/noimage.jpg"
+        : Model.PicturePath;
+
+    var genreName = Model.GenreObj?.Name ?? "Chưa phân loại";
+}
+
+<div class="movie-detail-page">
+
+    <div class="detail-breadcrumb">
+        <a asp-controller="Movies" asp-action="Index">Kho phim</a>
+        <span>/</span>
+        <span>Chi tiết phim</span>
+    </div>
+
+    <div class="movie-detail-card">
+
+        <div class="detail-poster">
+            <img src="@poster" alt="@Model.Title" />
+            <div class="detail-rating">
+                ★ @Model.Rated / 5
+            </div>
+        </div>
+
+        <div class="detail-content">
+
+            <span class="section-label">MOVIE DETAILS</span>
+
+            <h1>@Model.Title</h1>
+
+            <div class="detail-meta">
+                <span>🎬 @genreName</span>
+                <span>📅 @(Model.ReleaseDate.ToString("dd/MM/yyyy"))</span>
+            </div>
+
+            <div class="detail-divider"></div>
+
+            <div class="detail-price">
+                <span>Giá bán</span>
+                <strong>@Model.Price.ToString("N0") VNĐ</strong>
+            </div>
+
+            <div class="detail-summary">
+                <h3>Nội dung phim</h3>
+                <p>
+                    @(string.IsNullOrWhiteSpace(Model.Summary)
+                        ? "Chưa có nội dung giới thiệu cho bộ phim này."
+                        : Model.Summary)
+                </p>
+            </div>
+
+            <div class="detail-actions">
+                <a asp-action="AddToCart"
+                   asp-route-id="@Model.ID"
+                   class="detail-buy-btn">
+                    🛒 Thêm vào giỏ hàng
+                </a>
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.ID"
+                   class="detail-edit-btn">
+                    Chỉnh sửa
+                </a>
+
+                <a asp-action="Index" class="detail-back-btn">
+                    ← Quay lại kho phim
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

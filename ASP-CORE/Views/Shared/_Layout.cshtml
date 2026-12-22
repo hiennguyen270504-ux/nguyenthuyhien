@@ -1,0 +1,120 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - MovieStore</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MSSV_HoVaTen.styles.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+
+                <a class="navbar-brand movie-logo"
+                   asp-controller="Movies"
+                   asp-action="Index">
+                    <span class="logo-icon">M</span>
+                    <span class="logo-name">MOVIE<span class="logo-highlight">STORE</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto main-nav">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Movies"
+                               asp-action="Index">
+                                Trang chủ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Movies"
+                               asp-action="Index">
+                                Kho phim
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="About">
+                                Giới thiệu
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="header-actions">
+                        <a class="cart-link"
+                           asp-controller="Movies"
+                           asp-action="Summary">
+                            <span class="cart-icon">🛒</span>
+                            <span>Giỏ hàng</span>
+                        </a>
+
+                        <div class="login-area">
+                            <partial name="_LoginPartial" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a class="footer-logo"
+                       asp-controller="Movies"
+                       asp-action="Index">
+                        MOVIE<span>STORE</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Khám phá thế giới điện ảnh theo cách của bạn.
+                        Những bộ phim hấp dẫn luôn chờ bạn trải nghiệm.
+                    </p>
+                </div>
+
+                <div class="footer-info">
+                    <p>MovieStore – Online Movie Shop</p>
+                    <p>© @DateTime.Now.Year – 87241020371 – Nguyễn Thúy Hiền</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

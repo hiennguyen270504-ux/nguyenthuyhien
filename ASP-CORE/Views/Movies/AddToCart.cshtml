@@ -1,0 +1,156 @@
+
+@model MSSV_HoVaTen.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+
+    var cartItems = Model?.ChiTietHoaDons;
+    var hasItems = cartItems != null && cartItems.Any();
+    var totalQuantity = hasItems ? cartItems.Sum(x => x.SoLuong) : 0;
+}
+
+<div class="cart-page">
+
+    <div class="cart-heading">
+        <span class="section-label">YOUR SHOPPING CART</span>
+        <h1>Giỏ hàng <span>của bạn</span></h1>
+        <p>Những bộ phim bạn yêu thích đang chờ được trải nghiệm.</p>
+    </div>
+
+    @if (hasItems)
+    {
+        <div class="cart-layout">
+
+            <section class="cart-products">
+                <div class="cart-products-heading">
+                    <div>
+                        <h2>Danh sách phim</h2>
+                        <p>Bạn đang có @totalQuantity sản phẩm trong giỏ hàng</p>
+                    </div>
+                    <span class="cart-item-count">@cartItems.Count sản phẩm</span>
+                </div>
+
+                <div class="cart-table-wrapper">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Đơn giá</th>
+                                <th>Số lượng</th>
+                                <th>Thành tiền</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in cartItems)
+                            {
+                                var movie = item.MovieObj;
+                                var poster = string.IsNullOrWhiteSpace(movie.PicturePath)
+                                    ? "/images/noimage.jpg"
+                                    : movie.PicturePath;
+
+                                <tr>
+                                    <td>
+                                        <div class="cart-product-info">
+                                            <a asp-action="Details"
+                                               asp-route-id="@item.MaMovie"
+                                               class="cart-product-poster">
+                                                <img src="@poster"
+                                                     alt="@movie.Title"
+                                                     onerror="this.onerror=null;this.src='/images/noimage.jpg';" />
+                                            </a>
+
+                                            <div class="cart-product-name">
+                                                <a asp-action="Details"
+                                                   asp-route-id="@item.MaMovie">
+                                                    @movie.Title
+                                                </a>
+                                                <span>MOVIESTORE COLLECTION</span>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td class="cart-price">
+                                        @movie.Price.ToString("N0") đ
+                                    </td>
+
+                                    <td>
+                                        <span class="cart-quantity">@item.SoLuong</span>
+                                    </td>
+
+                                    <td class="cart-subtotal">
+                                        @((item.SoLuong * movie.Price).ToString("N0")) đ
+                                    </td>
+
+                                    <td>
+                                        <a class="cart-remove"
+                                           asp-action="RemoveFromCart"
+                                           asp-route-maMovies="@item.MaMovie"
+                                           title="Xóa sản phẩm">
+                                            <span>×</span>
+                                            <span class="remove-label">Xóa</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cart-continue">
+                    <a asp-action="Index">← Tiếp tục khám phá phim</a>
+                </div>
+            </section>
+
+            <aside class="cart-summary">
+                <span class="section-label">ORDER SUMMARY</span>
+                <h2>Tổng đơn hàng</h2>
+
+                <div class="cart-summary-line">
+                    <span>Số lượng sản phẩm</span>
+                    <strong>@totalQuantity</strong>
+                </div>
+
+                <div class="cart-summary-line">
+                    <span>Tạm tính</span>
+                    <strong>@Model.TongTien.ToString("N0") đ</strong>
+                </div>
+
+                <div class="cart-summary-line">
+                    <span>Phí vận chuyển</span>
+                    <strong>Được xác nhận khi đặt hàng</strong>
+                </div>
+
+                <div class="cart-summary-divider"></div>
+
+                <div class="cart-total">
+                    <span>Tổng cộng</span>
+                    <strong>@Model.TongTien.ToString("N0") đ</strong>
+                </div>
+
+                <a asp-action="Checkout" class="cart-checkout-btn">
+                    Tiến hành thanh toán
+                    <span>→</span>
+                </a>
+
+                <p class="cart-secure-note">
+                    🔒 Thông tin đơn hàng được sử dụng để xử lý giao dịch.
+                </p>
+            </aside>
+
+        </div>
+    }
+    else
+    {
+        <div class="cart-empty">
+            <div class="cart-empty-icon">🛒</div>
+            <h2>Giỏ hàng đang trống</h2>
+            <p>Bạn chưa thêm bộ phim nào. Hãy khám phá kho phim của MovieStore nhé!</p>
+            <a asp-action="Index" class="cart-checkout-btn">
+                Khám phá kho phim <span>→</span>
+            </a>
+        </div>
+    }
+
+</div>

@@ -1,0 +1,59 @@
+
+@{
+    ViewData["Title"] = "Giới thiệu MovieStore";
+}
+
+<div class="movie-detail-page">
+
+    <div class="detail-breadcrumb">
+        <a asp-controller="Movies" asp-action="Index">Kho phim</a>
+        <span>/</span>
+        <span>Giới thiệu</span>
+    </div>
+
+    <div class="movie-detail-card">
+        <div class="detail-content">
+
+            <span class="section-label">ABOUT MOVIESTORE</span>
+
+            <h1>
+                Chào mừng đến với
+                <span>MovieStore</span>
+            </h1>
+
+            <div class="detail-divider"></div>
+
+            <div class="detail-summary">
+                <h3>Về chúng tôi</h3>
+                <p>
+                    MovieStore là cửa hàng phim trực tuyến,
+                    nơi bạn có thể khám phá và lựa chọn những
+                    bộ phim yêu thích.
+                </p>
+
+                <h3>Khám phá kho phim</h3>
+                <p>
+                    Tại MovieStore, người dùng có thể tìm kiếm,
+                    xem thông tin chi tiết, đánh giá và lựa chọn
+                    những bộ phim phù hợp với sở thích.
+                </p>
+
+                <h3>Trải nghiệm mua sắm</h3>
+                <p>
+                    Website hỗ trợ quản lý giỏ hàng và đặt hàng
+                    trực tuyến, giúp quá trình lựa chọn và mua phim
+                    trở nên thuận tiện hơn.
+                </p>
+            </div>
+
+            <div class="detail-actions">
+                <a asp-controller="Movies"
+                   asp-action="Index"
+                   class="detail-buy-btn">
+                    Khám phá kho phim
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

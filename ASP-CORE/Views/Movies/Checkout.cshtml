@@ -1,0 +1,186 @@
+
+@model MSSV_HoVaTen.Models.ShippingDetail
+@using MSSV_HoVaTen.Models
+
+@{
+    ViewData["Title"] = "Thanh toán";
+    var hoaDon = ViewBag.HoaDon as HoaDon;
+}
+
+<div class="checkout-page">
+    <div class="checkout-heading">
+        <span class="section-label">MOVIESTORE CHECKOUT</span>
+        <h1>Thanh toán đơn hàng</h1>
+        <p>Kiểm tra thông tin và hoàn tất đơn hàng của bạn.</p>
+    </div>
+
+    <div class="checkout-layout">
+        <section class="checkout-form-card">
+            <form asp-action="Checkout" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="checkout-validation-summary"></div>
+
+                <!-- THÔNG TIN NGƯỜI MUA -->
+                <div class="checkout-section">
+                    <div class="checkout-card-heading">
+                        <span class="checkout-heading-icon">01</span>
+                        <div>
+                            <h2>Thông tin người mua</h2>
+                            <p>Thông tin liên hệ nhận xác nhận đơn hàng</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-form-grid">
+                        <div class="checkout-field checkout-field-full">
+                            <label asp-for="Name">Họ và tên <span>*</span></label>
+                            <input asp-for="Name" class="checkout-input"
+                                   placeholder="Nhập họ và tên"
+                                   autocomplete="name" />
+                            <span asp-validation-for="Name"
+                                  class="checkout-field-error"></span>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label asp-for="Email">Email <span>*</span></label>
+                            <input asp-for="Email" type="email"
+                                   class="checkout-input"
+                                   placeholder="example@email.com"
+                                   autocomplete="email" />
+                            <span asp-validation-for="Email"
+                                  class="checkout-field-error"></span>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label asp-for="Mobile">Số điện thoại <span>*</span></label>
+                            <input asp-for="Mobile" type="tel"
+                                   class="checkout-input"
+                                   placeholder="Nhập số điện thoại"
+                                   autocomplete="tel" />
+                            <span asp-validation-for="Mobile"
+                                  class="checkout-field-error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-divider"></div>
+
+                <!-- ĐƠN HÀNG -->
+                <div class="checkout-section">
+                    <div class="checkout-card-heading">
+                        <span class="checkout-heading-icon">02</span>
+                        <div>
+                            <h2>Đơn hàng của bạn</h2>
+                            <p>
+                                @(hoaDon?.ChiTietHoaDons.Count ?? 0) sản phẩm
+                            </p>
+                        </div>
+                    </div>
+
+                    @if (hoaDon != null && hoaDon.ChiTietHoaDons.Any())
+                    {
+                        <div class="checkout-order-list">
+                            @foreach (var item in hoaDon.ChiTietHoaDons)
+                            {
+                                var movie = item.MovieObj;
+                                var price = movie?.Price ?? 0;
+                                var subtotal = price * item.SoLuong;
+
+                                <div class="checkout-order-item">
+                                    <img class="checkout-order-image"
+                                         src="@(string.IsNullOrEmpty(movie?.PicturePath)
+                                            ? "/images/noimage.jpg"
+                                            : movie.PicturePath)"
+                                         alt="@(movie?.Title ?? "Phim")" />
+
+                                    <div class="checkout-order-detail">
+                                        <strong>@(movie?.Title ?? "Phim")</strong>
+                                        <span>
+                                            @price.ToString("N0") VNĐ
+                                            <span class="checkout-quantity">
+                                                × @item.SoLuong
+                                            </span>
+                                        </span>
+                                    </div>
+
+                                    <strong class="checkout-order-price">
+                                        @subtotal.ToString("N0") VNĐ
+                                    </strong>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="checkout-total">
+                            <span>Tổng thanh toán</span>
+                            <strong>@hoaDon.TongTien.ToString("N0") VNĐ</strong>
+                        </div>
+                    }
+                    else
+                    {
+                        <p>Không có sản phẩm trong đơn hàng.</p>
+                    }
+                </div>
+
+                <div class="checkout-divider"></div>
+
+                <!-- THANH TOÁN -->
+                <div class="checkout-section">
+                    <div class="checkout-card-heading">
+                        <span class="checkout-heading-icon">03</span>
+                        <div>
+                            <h2>Phương thức thanh toán</h2>
+                            <p>Chọn hình thức thanh toán mong muốn</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-payment-options">
+                        <label class="checkout-payment-option">
+                            <input type="radio"
+                                   name="phuongThucThanhToan"
+                                   value="ChuyenKhoan"
+                                   checked />
+                            <span class="checkout-payment-icon">🏦</span>
+                            <span class="checkout-payment-text">
+                                <strong>Chuyển khoản ngân hàng</strong>
+                                <small>Thanh toán bằng chuyển khoản.</small>
+                            </span>
+                        </label>
+
+                        <label class="checkout-payment-option">
+                            <input type="radio"
+                                   name="phuongThucThanhToan"
+                                   value="TrucTuyen" />
+                            <span class="checkout-payment-icon">💳</span>
+                            <span class="checkout-payment-text">
+                                <strong>Thanh toán trực tuyến</strong>
+                                <small>Lựa chọn thanh toán trực tuyến.</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <p class="checkout-payment-note">
+                        MovieStore hiện ghi nhận phương thức thanh toán.
+                        Giao dịch trực tuyến và xác nhận chuyển khoản
+                        chưa được tích hợp.
+                    </p>
+                </div>
+
+                <div class="checkout-actions">
+                    <a asp-controller="Movies" asp-action="Index"
+                       class="checkout-back-btn">
+                        ← Tiếp tục chọn phim
+                    </a>
+
+                    <button type="submit" class="checkout-submit-btn">
+                        Xác nhận đặt hàng →
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
