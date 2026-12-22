@@ -1,78 +1,85 @@
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.IO;
+using System.Text;
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using MSSV_HoVaTen.Data;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-using System.IO;
+
+using MSSV_HoVaTen.Data;
 using MSSV_HoVaTen.Extension;
 using MSSV_HoVaTen.Models;
-using System.Text;
 
 namespace _87241020371_NguyenThuyHien.Controllers
 {
     public class MoviesController : Controller
     {
         private readonly ApplicationDbContext _context;
-    private readonly IWebHostEnvironment _env;
-    private readonly IConfiguration _config;
+        private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _config;
 
-    public MoviesController(ApplicationDbContext context, IWebHostEnvironment env,
-    IConfiguration config)
-{
-    _context = context;
-    _env = env;
-    _config = config;
-}
+        public MoviesController(
+            ApplicationDbContext context,
+            IWebHostEnvironment env,
+            IConfiguration config)
+        {
+            _context = context;
+            _env = env;
+            _config = config;
+        }
 
-// Lưu file ảnh vào wwwroot/images, trả về đường dẫn để lưu trong CSDL
-private async Task<string> SaveImageAsync(IFormFile file)
-{
-    if (file == null || file.Length == 0) return null;
+        // Lưu file ảnh vào wwwroot/images
+        private async Task<string> SaveImageAsync(IFormFile file)
+        {
+            if (file == null || file.Length == 0)
+                return null;
 
-    var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+            var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
 
-    if (!new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" }.Contains(ext))
-        return null;
+            if (!new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" }
+                .Contains(ext))
+                return null;
 
-    var folder = Path.Combine(_env.WebRootPath, "images");
-    Directory.CreateDirectory(folder);
+            var folder = Path.Combine(_env.WebRootPath, "images");
+            Directory.CreateDirectory(folder);
 
-    var fileName = Guid.NewGuid().ToString("N") + ext;
+            var fileName = Guid.NewGuid().ToString("N") + ext;
 
-    using var stream = System.IO.File.Create(Path.Combine(folder, fileName));
+            using var stream = System.IO.File.Create(
+                Path.Combine(folder, fileName));
 
-    await file.CopyToAsync(stream);
+            await file.CopyToAsync(stream);
 
-    return "/images/" + fileName;
-}
+            return "/images/" + fileName;
+        }
 
         // GET: Movies
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Movies.Include(m => m.GenreObj);
-            return View(await applicationDbContext.ToListAsync());
+            var movies = _context.Movies
+                .Include(m => m.GenreObj);
+
+            return View(await movies.ToListAsync());
         }
 
         // GET: Movies/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
 
             var movie = await _context.Movies
                 .Include(m => m.GenreObj)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (movie == null)
-            {
                 return NotFound();
-            }
 
             return View(movie);
         }
@@ -80,113 +87,163 @@ private async Task<string> SaveImageAsync(IFormFile file)
         // GET: Movies/Create
         public IActionResult Create()
         {
-            ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name");
+            ViewData["GenreID"] = new SelectList(
+                _context.Genres, "ID", "Name");
+
             return View();
         }
 
         // POST: Movies/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-[ValidateAntiForgeryToken]
-public async Task<IActionResult> Create(Movie movie)
-{
-    if (ModelState.IsValid)
-    {
-        // Không upload thì dùng ảnh mặc định
-        movie.PicturePath = await SaveImageAsync(movie.PictureUpload) ?? "/images/noimage.jpg";
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Movie movie)
+        {
+            if (ModelState.IsValid)
+            {
+                movie.PicturePath =
+                    await SaveImageAsync(movie.PictureUpload)
+                    ?? "/images/noimage.jpg";
 
-        _context.Add(movie);
-        await _context.SaveChangesAsync();
+                _context.Add(movie);
+                await _context.SaveChangesAsync();
 
-        return RedirectToAction(nameof(Index));
-    }
+                return RedirectToAction(nameof(Index));
+            }
 
-    ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name",
-        movie.GenreID);
+            ViewData["GenreID"] = new SelectList(
+                _context.Genres, "ID", "Name", movie.GenreID);
 
-    return View(movie);
-}
+            return View(movie);
+        }
 
         // GET: Movies/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
 
             var movie = await _context.Movies.FindAsync(id);
+
             if (movie == null)
-            {
                 return NotFound();
-            }
-            ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name", movie.GenreID);
+
+            ViewData["GenreID"] = new SelectList(
+                _context.Genres, "ID", "Name", movie.GenreID);
+
             return View(movie);
         }
 
         // POST: Movies/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-[ValidateAntiForgeryToken]
-public async Task<IActionResult> Edit(int id, Movie movie)
-{
-    if (id != movie.ID)
-    {
-        return NotFound();
-    }
-
-    if (ModelState.IsValid)
-    {
-        try
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, Movie movie)
         {
-            var newPath = await SaveImageAsync(movie.PictureUpload);
-
-            if (newPath != null)
-                movie.PicturePath = newPath;
-            else if (string.IsNullOrEmpty(movie.PicturePath))
-                movie.PicturePath = "/images/no-image.jpg";
-
-            _context.Update(movie);
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!MovieExists(movie.ID))
-            {
+            if (id != movie.ID)
                 return NotFound();
-            }
-            else
+
+            movie.Genre = movie.GenreID?.ToString();
+
+            ModelState.Remove(nameof(Movie.Genre));
+
+            if (movie.PictureUpload != null &&
+                movie.PictureUpload.Length > 0)
             {
-                throw;
+                var ext = Path.GetExtension(
+                    movie.PictureUpload.FileName).ToLowerInvariant();
+
+                var allowedExtensions = new[]
+                {
+                    ".jpg", ".jpeg", ".png", ".gif", ".webp"
+                };
+
+                if (!allowedExtensions.Contains(ext))
+                {
+                    ModelState.AddModelError(
+                        nameof(Movie.PictureUpload),
+                        "Vui lòng chọn ảnh JPG, JPEG, PNG, GIF hoặc WEBP."
+                    );
+                }
             }
+
+            if (ModelState.IsValid)
+            {
+                var existingMovie = await _context.Movies
+                    .FirstOrDefaultAsync(m => m.ID == id);
+
+                if (existingMovie == null)
+                    return NotFound();
+
+                try
+                {
+                    if (movie.PictureUpload != null &&
+                        movie.PictureUpload.Length > 0)
+                    {
+                        var newPath = await SaveImageAsync(
+                            movie.PictureUpload);
+
+                        if (newPath == null)
+                        {
+                            ModelState.AddModelError(
+                                nameof(Movie.PictureUpload),
+                                "Không thể lưu ảnh. Vui lòng kiểm tra lại file."
+                            );
+
+                            ViewData["GenreID"] = new SelectList(
+                                _context.Genres,
+                                "ID",
+                                "Name",
+                                movie.GenreID
+                            );
+
+                            return View(movie);
+                        }
+
+                        existingMovie.PicturePath = newPath;
+                    }
+
+                    existingMovie.Title = movie.Title;
+                    existingMovie.Summary = movie.Summary;
+                    existingMovie.ReleaseDate = movie.ReleaseDate;
+                    existingMovie.GenreID = movie.GenreID;
+                    existingMovie.Genre = movie.Genre;
+                    existingMovie.Price = movie.Price;
+                    existingMovie.Rated = movie.Rated;
+
+                    await _context.SaveChangesAsync();
+
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!MovieExists(movie.ID))
+                        return NotFound();
+
+                    throw;
+                }
+            }
+
+            ViewData["GenreID"] = new SelectList(
+                _context.Genres,
+                "ID",
+                "Name",
+                movie.GenreID
+            );
+
+            return View(movie);
         }
-
-        return RedirectToAction(nameof(Index));
-    }
-
-    ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name",
-        movie.GenreID);
-
-    return View(movie);
-}
 
         // GET: Movies/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
-            {
                 return NotFound();
-            }
 
             var movie = await _context.Movies
                 .Include(m => m.GenreObj)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (movie == null)
-            {
                 return NotFound();
-            }
 
             return View(movie);
         }
@@ -197,157 +254,220 @@ public async Task<IActionResult> Edit(int id, Movie movie)
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var movie = await _context.Movies.FindAsync(id);
+
             if (movie != null)
             {
                 _context.Movies.Remove(movie);
             }
 
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
 
+        // Kiểm tra phim có tồn tại không
         private bool MovieExists(int id)
         {
             return _context.Movies.Any(e => e.ID == id);
         }
 
+        // Thêm phim vào giỏ hàng
+        public ActionResult AddToCart(int id)
+        {
+            var movie = _context.Movies
+                .FirstOrDefault(x => x.ID == id);
 
-public ActionResult AddToCart(int id)
-{
-    // Kiểm tra Id movie tồn tại hay không
-    var movie = _context.Movies.Where(x => x.ID == id).FirstOrDefault();
+            if (movie == null)
+                return RedirectToAction(nameof(Index));
 
-    if (movie == null)
-    {
-        return RedirectToAction("Index");
-    }
+            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
 
-    var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+            if (hoaDon == null)
+            {
+                hoaDon = new HoaDon();
+            }
 
-    // Kiểm tra sản phẩm đã có trong giỏ chưa
-    var chiTietHoaDon = hoaDon.ChiTietHoaDons
-        .Where(x => x.MaMovie == id)
-        .FirstOrDefault();
+            var chiTietHoaDon = hoaDon.ChiTietHoaDons
+                .FirstOrDefault(x => x.MaMovie == id);
 
-    if (chiTietHoaDon == null)
-    {
-        chiTietHoaDon = new ChiTietHoaDon();
-        chiTietHoaDon.MaMovie = id;
-        chiTietHoaDon.MovieObj = movie;
-        chiTietHoaDon.SoLuong = 1;
-        hoaDon.ChiTietHoaDons.Add(chiTietHoaDon);
-    }
-    else
-    {
-        chiTietHoaDon.SoLuong++;
-    }
+            if (chiTietHoaDon == null)
+            {
+                chiTietHoaDon = new ChiTietHoaDon
+                {
+                    MaMovie = id,
+                    MovieObj = movie,
+                    SoLuong = 1
+                };
 
-    hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x =>
-        x.SoLuong * x.MovieObj.Price);
+                hoaDon.ChiTietHoaDons.Add(chiTietHoaDon);
+            }
+            else
+            {
+                chiTietHoaDon.SoLuong++;
+            }
 
-    HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
+            hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x =>
+                x.SoLuong * x.MovieObj.Price);
 
-    return View(hoaDon);
-}
+            HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
 
+            return View(hoaDon);
+        }
 
-public ActionResult RemoveFromCart(int maMovies)
-{
-    var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+        // Xóa phim khỏi giỏ hàng
+        public ActionResult RemoveFromCart(int maMovies)
+        {
+            var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
 
-    var chiTietHoaDon = hoaDon.ChiTietHoaDons
-        .Where(x => x.MaMovie == maMovies)
-        .FirstOrDefault();
+            if (hoaDon == null)
+                return RedirectToAction(nameof(Index));
 
-    if (chiTietHoaDon != null)
-    {
-        hoaDon.ChiTietHoaDons.Remove(chiTietHoaDon);
-    }
+            var chiTietHoaDon = hoaDon.ChiTietHoaDons
+                .FirstOrDefault(x => x.MaMovie == maMovies);
 
-    hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x =>
-        x.SoLuong * x.MovieObj.Price);
+            if (chiTietHoaDon != null)
+            {
+                hoaDon.ChiTietHoaDons.Remove(chiTietHoaDon);
+            }
 
-    HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
+            hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x =>
+                x.SoLuong * x.MovieObj.Price);
 
-    return View("AddToCart", hoaDon);
-}
+            HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
 
+            return View("AddToCart", hoaDon);
+        }
+
+      // GET: Checkout
 public ActionResult Checkout()
 {
+    var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+
+    if (hoaDon == null || hoaDon.ChiTietHoaDons.Count == 0)
+        return RedirectToAction(nameof(Index));
+
+    ViewBag.HoaDon = hoaDon;
+
     return View(new ShippingDetail());
 }
 
+     // POST: Checkout
 [HttpPost]
 [ValidateAntiForgeryToken]
-public async Task<ActionResult> Checkout(ShippingDetail detail)
+public async Task<ActionResult> Checkout(
+    ShippingDetail detail,
+    string phuongThucThanhToan)
 {
     var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
 
-    if (hoaDon.ChiTietHoaDons.Count == 0)
+    if (hoaDon == null || hoaDon.ChiTietHoaDons.Count == 0)
     {
-        ModelState.AddModelError("", "Sorry, your cart is empty!");
+        ModelState.AddModelError(
+            "",
+            "Giỏ hàng đang trống. Vui lòng chọn phim trước khi thanh toán."
+        );
+
+        return RedirectToAction(nameof(Index));
     }
 
-    if (ModelState.IsValid)
+    // Kiểm tra phương thức thanh toán
+    if (phuongThucThanhToan != "ChuyenKhoan" &&
+        phuongThucThanhToan != "TrucTuyen")
     {
-        // Lưu đơn hàng vào CSDL trên Somee
-        var order = new HoaDon
+        ModelState.AddModelError(
+            "",
+            "Vui lòng chọn phương thức thanh toán hợp lệ."
+        );
+    }
+
+    if (!ModelState.IsValid)
+    {
+        ViewBag.HoaDon = hoaDon;
+        return View(detail);
+    }
+
+    // Thông tin đơn hàng
+    detail.Address = "Không áp dụng - mua phim trực tuyến";
+    detail.ReleaseDate = DateTime.Now;
+
+    var order = new HoaDon
+    {
+        NgayLap = DateTime.Now,
+        TongTien = hoaDon.TongTien,
+        PhuongThucThanhToan = phuongThucThanhToan
+    };
+
+    foreach (var ct in hoaDon.ChiTietHoaDons)
+    {
+        order.ChiTietHoaDons.Add(new ChiTietHoaDon
         {
-            NgayLap = DateTime.Now,
-            TongTien = hoaDon.TongTien
-        };
+            MaMovie = ct.MaMovie,
+            SoLuong = ct.SoLuong
+        });
+    }
 
-        foreach (var ct in hoaDon.ChiTietHoaDons)
-        {
-            order.ChiTietHoaDons.Add(new ChiTietHoaDon
-            {
-                MaMovie = ct.MaMovie,
-                SoLuong = ct.SoLuong
-            });
-        }
+    _context.HoaDons.Add(order);
+    _context.ShippingDetails.Add(detail);
 
-        _context.HoaDons.Add(order);
-        _context.ShippingDetails.Add(detail);
-        await _context.SaveChangesAsync();
+    await _context.SaveChangesAsync();
 
-        // Soạn nội dung email
-        Func<string, string> enc = System.Net.WebUtility.HtmlEncode;
+    // Tạo nội dung email
+    Func<string, string> enc =
+        System.Net.WebUtility.HtmlEncode;
 
-        StringBuilder body = new StringBuilder()
-            .AppendLine("<p>A new order has been submitted</p><hr />")
-            .AppendLine("<p>Items:</p><ul>");
+    string paymentName = phuongThucThanhToan == "ChuyenKhoan"
+        ? "Chuyển khoản ngân hàng"
+        : "Thanh toán trực tuyến";
 
-        foreach (var ct in hoaDon.ChiTietHoaDons)
-        {
-            var subtotal = ct.MovieObj.Price * ct.SoLuong;
+    StringBuilder body = new StringBuilder()
+        .AppendLine("<h3>MOVIESTORE - XÁC NHẬN ĐƠN HÀNG</h3>")
+        .AppendLine("<hr />")
+        .AppendLine("<p>Danh sách phim đã đặt:</p><ul>");
 
-            body.AppendLine(
-                $"<li>{ct.SoLuong} x {enc(ct.MovieObj.Title)} (subtotal: {subtotal:N0})</li>");
-        }
+    foreach (var ct in hoaDon.ChiTietHoaDons)
+    {
+        var subtotal = ct.MovieObj.Price * ct.SoLuong;
 
-        body.AppendLine("</ul>")
-            .AppendLine($"<p>Total order value: {hoaDon.TongTien:N0}</p><hr />")
-            .AppendLine($"<p>Ship to:<br/>{enc(detail.Name)}<br/>{enc(detail.Address)}<br/>{enc(detail.Mobile)}</p>");
+        body.AppendLine(
+            $"<li>{ct.SoLuong} x {enc(ct.MovieObj.Title)} - Thành tiền: {subtotal:N0} VNĐ</li>"
+        );
+    }
 
-        var gmail = _config["Email:Address"];
-        var appPassword = _config["Email:AppPassword"];
+    body.AppendLine("</ul>")
+        .AppendLine(
+            $"<p><strong>Tổng tiền: {hoaDon.TongTien:N0} VNĐ</strong></p>"
+        )
+        .AppendLine($"<p>Phương thức thanh toán: {paymentName}</p>")
+        .AppendLine("<hr />")
+        .AppendLine("<h3>Thông tin người mua:</h3>")
+        .AppendLine($"<p>Họ và tên: {enc(detail.Name)}<br/>")
+        .AppendLine($"Email: {enc(detail.Email)}<br/>")
+        .AppendLine($"Số điện thoại: {enc(detail.Mobile)}</p>");
 
+    var gmail = _config["Email:Address"];
+    var appPassword = _config["Email:AppPassword"];
+
+    try
+    {
         await EmailServiceNew.SendMailGoogleSmtp(
             gmail,
             detail.Email,
-            "New order submitted!",
+            "Xác nhận đơn hàng MovieStore",
             body.ToString(),
             gmail,
             appPassword
         );
-
-        HttpContext.Session.Remove("HoaDon");
-
-        return View("CheckoutCompleted");
+    }
+    catch (Exception)
+    {
+        // Đơn hàng đã được lưu trong database.
+        // Lỗi gửi email không làm mất đơn hàng.
     }
 
-    return View(detail);
-}
+       HttpContext.Session.Remove("HoaDon");
 
-    }
+    return View("CheckoutCompleted");
 }
+    } // Đóng class MoviesController
+}     // Đóng namespace
+
